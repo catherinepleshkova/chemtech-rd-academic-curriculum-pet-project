@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ИХТЦ Академия | Концепт-паспорт образовательного трека (4 ECTS)</title>
+  <style>
+    :root {
+      --navy: #0f2c59;
+      --navy-dark: #091d3e;
+      --teal: #008080;
+      --teal-light: #e6f4f4;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 1.5rem 1rem;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(15, 44, 89, 0.08);
+      overflow: hidden;
+    }
+
+    .toolbar {
+      background: var(--navy-dark);
+      padding: 0.7rem 2.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .toolbar a { color: #5eead4; text-decoration: none; font-size: 0.84rem; font-weight: 700; }
+    .toolbar button {
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #fff;
+      padding: 2rem 2.25rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    @media (max-width: 768px) { .header { grid-template-columns: 1fr; } }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5eead4;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .header h1 { font-size: 1.65rem; line-height: 1.22; margin-bottom: 0.5rem; }
+    .header p { font-size: 0.9rem; color: #cbd5e1; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+    .kpi-box {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+    }
+    .kpi-val { font-size: 1.15rem; font-weight: 800; color: #5eead4; }
+    .kpi-lbl { font-size: 0.75rem; color: #e2e8f0; }
+
+    .content { padding: 1.75rem 2.25rem; }
+
+    .sec-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 0.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+
+    .box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+    .box h3 { font-size: 0.92rem; color: var(--navy); margin-bottom: 0.45rem; }
+    .box ul { padding-left: 1.15rem; font-size: 0.84rem; color: var(--text); }
+    .box li { margin-bottom: 0.3rem; }
+
+    /* Sprints */
+    .sprints {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 820px) { .sprints { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .sprints { grid-template-columns: 1fr; } }
+
+    .sprint-card {
+      border: 1px solid var(--border);
+      border-top: 3.5px solid var(--teal);
+      border-radius: 8px;
+      padding: 0.9rem;
+      background: #fff;
+    }
+    .sp-num { font-size: 0.75rem; font-weight: 800; color: var(--teal); text-transform: uppercase; }
+    .sp-title { font-size: 0.92rem; font-weight: 700; color: var(--navy); margin: 0.25rem 0 0.4rem; }
+    .sp-desc { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .sp-out {
+      background: var(--teal-light);
+      color: #0f172a;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.35rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    /* Value Strip */
+    .value-strip {
+      background: var(--amber-bg);
+      border-left: 4px solid var(--amber);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.84rem;
+      color: #451a03;
+    }
+
+    .footer {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      padding: 0.95rem 2.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { box-shadow: none; border-radius: 0; }
+      .toolbar { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+    <div class="toolbar">
+      <div>
+        <a href="index.html">← На B2B-портал</a> &nbsp;|&nbsp;
+        <a href="curriculum-matrix.html">Матрица компетенций (4 ECTS) →</a>
+      </div>
+      <button onclick="window.print()">🖨 Сохранить One-Page PDF</button>
+    </div>
+
+    <div class="header">
+      <div>
+        <div class="eyebrow">Акселерационно-образовательный трек · ИХТЦ × ТГУ / ПИШ</div>
+        <h1>От колбы до завода: масштабирование и экономика R&D в малотоннажной химии</h1>
+        <p>Прикладной модуль-акселератор для магистрантов, аспирантов и стажеров R&D-отделов: перевод академических химических знаний в навыки промышленного инжиниринга и управления проектами.</p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-val">4 ECTS / 144 ч</div>
+          <div class="kpi-lbl">Интеграция в УП магистратуры / ДПО</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">4 спринта</div>
+          <div class="kpi-lbl">Интенсив 4–8 недель на кейсах ИХТЦ</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">TRL 3 → 7</div>
+          <div class="kpi-lbl">Сквозной цикл разработки технологии</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">100% Defense</div>
+          <div class="kpi-lbl">Защита ИДП и ТЭО перед ГИПами</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="sec-title">1. Бизнес-задача и целевая модель обучения</div>
+      <div class="two-col">
+        <div class="box">
+          <h3>Какую боль ИХТЦ закрывает модуль</h3>
+          <ul>
+            <li><strong>Разрыв «наука — цех»:</strong> выпускники владеют синтезом в колбе, но не умеют считать материальные/тепловые балансы и себестоимость процесса.</li>
+            <li><strong>Дефицит проектных инженеров:</strong> долгое вхождение новичков в коммерческие НИОКР (6–9 месяцев наставничества старших технологов).</li>
+            <li><strong>Кадровый фильтр:</strong> модуль работает как «песочница» отбора лучших студентов в проектные команды ИХТЦ без риска найма.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Формат и архитектура трека</h3>
+          <ul>
+            <li><strong>Аудитория:</strong> студенты 4 курса, магистранты ХФ ТГУ / ПИШ, молодые инженеры-стажеры (команды по 3–4 человека).</li>
+            <li><strong>Методология:</strong> проектное обучение (PBL) + кросс-ревью между командами (Peer-to-Peer) по чек-листам промышленной приемки.</li>
+            <li><strong>Роль ИХТЦ:</strong> обезличенные реальные техзадания центра, менторство главных инженеров проектов (ГИП) и финальный демо-день.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sec-title">2. Дорожная карта трека: 4 прикладных спринта</div>
+      <div class="sprints">
+        <div class="sprint-card">
+          <div class="sp-num">Спринт 1 · 36 ч</div>
+          <div class="sp-title">Рынок, патенты и выбор маршрута</div>
+          <div class="sp-desc">Анализ импортозамещения, патентная чистота, сравнение путей синтеза по доступности сырья (РФ / КНР).</div>
+          <div class="sp-out">Артефакт: Патентно-сырьевой меморандум</div>
+        </div>
+        <div class="sprint-card">
+          <div class="sp-num">Спринт 2 · 36 ч</div>
+          <div class="sp-title">Масштабирование и пилотный узел</div>
+          <div class="sp-desc">Переход от лабораторного регламента (TRL 3) к опытной установке (TRL 5): теплоотвод, кинетика, подбор реакторов.</div>
+          <div class="sp-out">Артефакт: Технологическая схема (PFD) и балансы</div>
+        </div>
+        <div class="sprint-card">
+          <div class="sp-num">Спринт 3 · 36 ч</div>
+          <div class="sp-title">Экономика процесса и CapEx/OpEx</div>
+          <div class="sp-desc">Расчет себестоимости тонны продукта, спецификация оборудования (вкл. китайские OEM), оценка окупаемости.</div>
+          <div class="sp-out">Артефакт: Экспресс-ТЭО в Excel/Python</div>
+        </div>
+        <div class="sprint-card">
+          <div class="sp-num">Спринт 4 · 36 ч</div>
+          <div class="sp-title">Пакет ИДП (PDP) и защита проекта</div>
+          <div class="sp-desc">Сборка раздела исходных данных на проектирование, промбезопасность и питч перед техсоветом ИХТЦ.</div>
+          <div class="sp-out">Артефакт: Прототип ИДП + защита перед ГИП</div>
+        </div>
+      </div>
+
+      <div class="value-strip">
+        <strong>Эффект для ИХТЦ и университета:</strong> ИХТЦ получает системную воронку готовых junior-технологов и руководителей проектов, сокращая срок их адаптации в 2 раза, а университет (ТГУ / ПИШ) — практико-ориентированный модуль на 4 ECTS, полностью упакованный под требования ФГОС и индустриальных грантов.
+      </div>
+    </div>
+
+    <div class="footer">
+      <div><strong>Автор концепции: Екатерина Плешкова</strong> · Методология образовательных программ, R&D-проекты (ТГУ / СИБУР)</div>
+      <div>ИХТЦ Томск · 2026</div>
+    </div>
+  </div>
+
+</body>
+</html>
