@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ИХТЦ Академия | Матрица компетенций и маппинг 4 ECTS</title>
+  <style>
+    :root {
+      --navy: #0f2c59;
+      --navy-dark: #091d3e;
+      --teal: #008080;
+      --teal-light: #e6f4f4;
+      --red-soft: #fef2f2;
+      --red-text: #991b1b;
+      --green-soft: #f0fdf4;
+      --green-text: #166534;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .page {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(15, 44, 89, 0.08);
+      overflow: hidden;
+    }
+
+    .toolbar {
+      background: var(--navy-dark);
+      padding: 0.75rem 2.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .toolbar a { color: #5eead4; text-decoration: none; font-size: 0.84rem; font-weight: 700; }
+    .toolbar button {
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #fff;
+      padding: 2rem 2.25rem;
+    }
+    .eyebrow {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5eead4;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .header h1 { font-size: 1.65rem; margin-bottom: 0.45rem; }
+    .header p { color: #cbd5e1; font-size: 0.92rem; max-width: 780px; }
+
+    .content { padding: 2rem 2.25rem; }
+
+    .sec-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 0.4rem;
+      margin: 1.75rem 0 1rem;
+    }
+    .sec-title:first-child { margin-top: 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+      text-align: left;
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--border);
+    }
+    td {
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .badge-bloom {
+      display: inline-block;
+      background: var(--teal-light);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 0.74rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      margin-bottom: 0.25rem;
+    }
+
+    /* 0% vs 100% Grid */
+    .rubric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 720px) { .rubric-grid { grid-template-columns: 1fr; } }
+
+    .rubric-box {
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border);
+    }
+    .rubric-box.zero { background: var(--red-soft); border-color: #fecaca; }
+    .rubric-box.hundred { background: var(--green-soft); border-color: #bbf7d0; }
+
+    .rubric-box h3 { font-size: 0.95rem; margin-bottom: 0.6rem; }
+    .rubric-box.zero h3 { color: var(--red-text); }
+    .rubric-box.hundred h3 { color: var(--green-text); }
+
+    .rubric-box ul { padding-left: 1.2rem; font-size: 0.84rem; }
+    .rubric-box li { margin-bottom: 0.35rem; }
+
+    .footer {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      padding: 1rem 2.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { box-shadow: none; border-radius: 0; }
+      .toolbar { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+    <div class="toolbar">
+      <div>
+        <a href="academy-concept.html">← Концепт-паспорт модуля</a> &nbsp;|&nbsp;
+        <a href="index.html">На главный B2B-портал →</a>
+      </div>
+      <button onclick="window.print()">🖨 Сохранить матрицу в PDF</button>
+    </div>
+
+    <div class="header">
+      <div class="eyebrow">Методологический стандарт · ФГОС ВО × Промышленный инжиниринг ИХТЦ</div>
+      <h1>Матрица компетенций и учебно-тематический маппинг (4 ECTS / 144 ч)</h1>
+      <p>Инструмент стыковки университетских учебных планов (ТГУ, ПИШ) с проектными задачами R&D-отделов ИХТЦ: результаты обучения по таксономии Блума и бинарный стандарт приемки (0% vs 100%).</p>
+    </div>
+
+    <div class="content">
+      <div class="sec-title">1. Карта образовательных результатов (Learning Outcomes по таксономии Блума)</div>
+      <table>
+        <thead>
+          <tr>
+            <th width="16%">Спринт / Модуль</th>
+            <th width="14%">Трудоемкость</th>
+            <th width="38%">Образовательный результат (LO)</th>
+            <th width="32%">Инженерный артефакт и проверка</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Спринт 1</strong><br>Рынок и патенты</td>
+            <td>1.0 ECTS<br>(36 ак. ч.)</td>
+            <td>
+              <span class="badge-bloom">Анализ и оценка (Analyze / Evaluate)</span><br>
+              <strong>LO-1:</strong> Проводить патентный поиск, оценивать рыночный потенциал продукта МТХ и выбирать маршрут синтеза с учетом доступности сырья (РФ / КНР).
+            </td>
+            <td>Патентно-сырьевой меморандум + матрица сравнения 3 маршрутов синтеза.</td>
+          </tr>
+          <tr>
+            <td><strong>Спринт 2</strong><br>Масштабирование</td>
+            <td>1.0 ECTS<br>(36 ак. ч.)</td>
+            <td>
+              <span class="badge-bloom">Проектирование (Apply / Create)</span><br>
+              <strong>LO-2:</strong> Переводить лабораторный регламент (TRL 3) в схему опытной установки (TRL 5), рассчитывать материальные и тепловые балансы.
+            </td>
+            <td>Принципиальная технологическая схема (PFD) и таблица балансов в Excel/Python.</td>
+          </tr>
+          <tr>
+            <td><strong>Спринт 3</strong><br>Экономика R&D</td>
+            <td>1.0 ECTS<br>(36 ак. ч.)</td>
+            <td>
+              <span class="badge-bloom">Оценка и моделирование (Evaluate)</span><br>
+              <strong>LO-3:</strong> Формировать спецификацию основного оборудования (вкл. подбор OEM-поставщиков в КНР), рассчитывать CapEx, OpEx и себестоимость тонны.
+            </td>
+            <td>Финансовая модель экспресс-ТЭО с анализом чувствительности к цене сырья.</td>
+          </tr>
+          <tr>
+            <td><strong>Спринт 4</strong><br>Пакет ИДП (PDP)</td>
+            <td>1.0 ECTS<br>(36 ак. ч.)</td>
+            <td>
+              <span class="badge-bloom">Синтез и защита (Create)</span><br>
+              <strong>LO-4:</strong> Комплектовать раздел исходных данных на проектирование (ИДП / PDP) с учетом требований промбезопасности и защищать решение перед заказчиком.
+            </td>
+            <td>Прототип ИДП + очная защита проекта перед комиссией ГИПов ИХТЦ.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sec-title">2. Стандарт промышленной приемки (Peer-to-Peer & ГИП-ревью: 0% vs 100%)</div>
+      <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem;">
+        По аналогии с индустриальным подходом (Школа 21 / инженерные стандарты R&D), промежуточные артефакты не оцениваются «частично». Проект проходит на следующий спринт только при выполнении 100% обязательных инженерных критериев:
+      </p>
+
+      <div class="rubric-grid">
+        <div class="rubric-box zero">
+          <h3>❌ 0% (Возврат на доработку)</h3>
+          <ul>
+            <li><strong>Не сходится материальный баланс:</strong> расхождение входных и выходных потоков превышает 2% без обоснования потерь.</li>
+            <li><strong>«Бумажное» масштабирование:</strong> не учтен тепловой эффект реакции при переходе от колбы 0,5 л к реактору 100 л.</li>
+            <li><strong>Отрыв от рынка:</strong> в расчете себестоимости использованы розничные цены каталогов реактивов вместо промышленных партий.</li>
+            <li><strong>Нарушение стандартов:</strong> отсутствуют требования по классу опасности веществ и утилизации отходов.</li>
+          </ul>
+        </div>
+        <div class="rubric-box hundred">
+          <h3>✅ 100% (Допуск к защите / Зачет модулей)</h3>
+          <ul>
+            <li><strong>Верифицированный баланс:</strong> полный материальный и тепловой расчет с указанием выходов на каждой стадии.</li>
+            <li><strong>Реалистичный подбор узлов:</strong> спецификация реакторного и теплообменного оборудования с привязкой к реальным производителям (РФ / КНР).</li>
+            <li><strong>Прозрачная юнит-экономика:</strong> расчетная себестоимость продукта конкурентоспособна относительно импортного аналога.</li>
+            <li><strong>Прохождение кросс-ревью:</strong> получено положительное заключение от другой студенческой команды и ментора-технолога ИХТЦ.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div><strong>Методологический прототип: Екатерина Плешкова</strong> · Управление образовательными и международными R&D-проектами</div>
+      <div>ИХТЦ × Университетская экосистема (4 ECTS / 144 ч) · 2026</div>
+    </div>
+  </div>
+
+</body>
+</html>
